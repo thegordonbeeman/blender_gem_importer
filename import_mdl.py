@@ -60,12 +60,12 @@ def load(operator, context, **keywords):
     # Process MDL file
     if filepath != None and os.path.splitext(filepath)[1][1:].strip() == "mdl":
         mdl = MDL(filepath)
-        mdl.build_blender_scene(context, keywords['use_animations'])
+        mdl.build_blender_scene(context, keywords['import_animations'])
         mdl.print_type()
     # Process DEF file
     elif filepath != None and os.path.splitext(filepath)[1][1:].strip() == "def":
         mowdef = MOWDEF(filepath)
-        mowdef.build_blender_scene(context, keywords['use_animations'])
+        mowdef.build_blender_scene(context, keywords['import_animations'])
         mowdef.print_type()
     else:
         print("No .DEF file found")

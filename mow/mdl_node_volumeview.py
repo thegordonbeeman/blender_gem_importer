@@ -97,6 +97,11 @@ class MDL_NODE_VOLUMEVIEW(MDL_NODE):
 				# Otherwise get the next parent
 				else:
 					parent_node = parent_node.parent
+			
+			print( "Verts", self.ply.positions )
+			print( "Faces", self.ply.indeces )
+
+			return
 
 			# Create a new mesh with our parents bone name
 			self.blender_mesh = bpy.data.meshes.new(bone_name)
@@ -106,8 +111,18 @@ class MDL_NODE_VOLUMEVIEW(MDL_NODE):
 			self.blender_mesh.vertices.foreach_set("co", unpack_list(self.ply.positions))
 
 			# Load face data into the mesh
-			self.blender_mesh.tessfaces.add(len(self.ply.indeces))
-			self.blender_mesh.tessfaces.foreach_set("vertices", unpack_list(self.ply.indeces))
+			self.blender_mesh.faces.add(len(self.ply.indeces))
+
+			
+			self.blender_mesh.faces.foreach_set("vertices", unpack_list(self.ply.indeces))
+
+			# Load face data into the mesh
+			# self.blender_mesh.tessfaces.add(len(self.ply.indeces))
+			# self.blender_mesh.tessfaces.foreach_set("vertices", unpack_list(self.ply.indeces))
+
+			# Load face data into the mesh
+			# self.blender_mesh.loops.add(len(self.ply.indeces))
+			# self.blender_mesh.loops.foreach_set("vertex_index", unpack_list(self.ply.indeces))
 
 			# Validate mesh
 			self.blender_mesh.validate()

@@ -15,7 +15,7 @@ bl_info = {
 
 if ("bpy" in locals()):
 	import imp
-	
+
 	if ("import_mdl" in locals()):
 		imp.reload(import_mdl)
 
@@ -46,13 +46,17 @@ class ImportDEF(bpy.types.Operator, ImportHelper):
 	)
 
 	import_animations: BoolProperty(
-		name = "Animations",
+		name = "Import animations",
 		description = "Import animations",
 		default = False,
 	)
 
 	def execute(self, context):
-		return {'FINISHED'}
+		from . import import_mdl
+
+		keywords = self.as_keywords()
+
+		return import_mdl.load(self, context, **keywords)
 	
 	def draw(self, context):
 		layout = self.layout
